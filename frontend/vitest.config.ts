@@ -12,9 +12,6 @@ export default mergeConfig(
       maxWorkers: '50%',
       // Keep above asyncUtilTimeout (setup.ts).
       testTimeout: 15000,
-      env: {
-        VITE_API_BASE_URL: 'http://api.test',
-      },
     },
   }),
 );

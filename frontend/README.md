@@ -1,18 +1,10 @@
-# Vite Mantine Starter
+# Frontend
 
-React + Vite + Mantine starter with TanStack Router / Query, ky, Biome, and Vitest.
-
-## New project
-
-Copy this folder (skip `node_modules` and `pnpm-lock.yaml`), rename `name` in `package.json`, `<title>` in `index.html`, and the project name in `.claude/CLAUDE.md`, then:
+React + Vite + TypeScript + Mantine UI. Requires Node 24+ and pnpm.
 
 ```bash
-cp .env.example .env.local
 pnpm install
-pnpm dev
+pnpm dev          # http://localhost:5173 (proxies /api to the backend on :8000)
 ```
 
-## Scripts
-
-- `pnpm dev` / `pnpm build`
-- `pnpm test:run` / `pnpm typecheck` / `pnpm check`
+Start the backend first (see `../backend/README.md`).

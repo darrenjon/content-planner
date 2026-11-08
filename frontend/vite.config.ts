@@ -15,6 +15,11 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] }),
   ],
+  server: {
+    proxy: {
+      '/api': 'http://localhost:8000',
+    },
+  },
   resolve: {
     // Resolve @/* from tsconfig paths
     tsconfigPaths: true,

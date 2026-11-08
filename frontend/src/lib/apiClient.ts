@@ -1,8 +1,8 @@
 import ky from 'ky';
 
-// Add auth headers / error hooks here when the project needs them.
+// Vite proxies /api to the backend (see vite.config.ts).
 const apiClient = ky.create({
-  baseUrl: import.meta.env.VITE_API_BASE_URL,
+  baseUrl: '/api/',
 });
 
 export default apiClient;

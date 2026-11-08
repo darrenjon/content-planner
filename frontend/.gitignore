@@ -1,0 +1,11 @@
+# Logs
+*.log
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# TanStack Router plugin build cache
+.tanstack/

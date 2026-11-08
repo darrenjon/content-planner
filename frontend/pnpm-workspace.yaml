@@ -1,0 +1,7 @@
+permissions:
+  # Generic router-plugin setup guide; the project's own agent rules live in .claude/
+  "@tanstack/router-plugin":
+    skills: false
+  # Bundled API skills lag the installed version; the project reads official docs instead
+  "@tanstack/react-router":
+    skills: false

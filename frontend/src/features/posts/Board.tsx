@@ -1,5 +1,7 @@
-import { Box, Group, Stack, UnstyledButton } from '@mantine/core';
+import { Group, Stack, UnstyledButton } from '@mantine/core';
+import { IconArrowRight } from '@tabler/icons-react';
 import { StatusBadge } from '@/components/StatusBadge';
+import { StepNumber } from '@/components/StepNumber';
 import { PostCard } from '@/features/posts/PostCard';
 import { STATUSES } from '@/features/posts/statuses';
 import { tokens } from '@/theme';
@@ -14,11 +16,17 @@ type BoardProps = {
 export function Board({ posts, onOpenPost, onNewPost }: BoardProps) {
   return (
     <Group align="flex-start" gap={14} wrap="nowrap">
-      {STATUSES.map(({ value }) => (
+      {STATUSES.map(({ value }, index) => (
         <Stack key={value} flex={1} miw={0} p={10} gap={8} bg={tokens.columnBg} bdrs={8}>
-          <Box>
-            <StatusBadge status={value} />
-          </Box>
+          <Group justify="space-between">
+            <Group gap={6}>
+              <StepNumber step={index + 1} />
+              <StatusBadge status={value} />
+            </Group>
+            {index < STATUSES.length - 1 && (
+              <IconArrowRight size={16} color={tokens.textMuted} aria-hidden />
+            )}
+          </Group>
           {posts
             .filter((post) => post.status === value)
             .map((post) => (

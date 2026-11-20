@@ -13,6 +13,7 @@ import {
 import { IconCheck, IconChevronDown } from '@tabler/icons-react';
 import { useState } from 'react';
 import { StatusBadge } from '@/components/StatusBadge';
+import { StepNumber } from '@/components/StepNumber';
 import { DiscardConfirm } from '@/features/posts/DiscardConfirm';
 import { STATUSES } from '@/features/posts/statuses';
 import { useSavePostMutation } from '@/features/posts/useSavePostMutation';
@@ -79,7 +80,7 @@ export function Composer({ post, status, onClose }: ComposerProps) {
                   </UnstyledButton>
                 </Menu.Target>
                 <Menu.Dropdown>
-                  {STATUSES.map(({ value }) => (
+                  {STATUSES.map(({ value }, index) => (
                     <Menu.Item
                       key={value}
                       onClick={() => setValues({ ...values, status: value })}
@@ -87,7 +88,10 @@ export function Composer({ post, status, onClose }: ComposerProps) {
                         value === values.status && <IconCheck size={16} color={tokens.check} />
                       }
                     >
-                      <StatusBadge status={value} />
+                      <Group component="span" gap={6}>
+                        <StepNumber step={index + 1} />
+                        <StatusBadge status={value} />
+                      </Group>
                     </Menu.Item>
                   ))}
                 </Menu.Dropdown>

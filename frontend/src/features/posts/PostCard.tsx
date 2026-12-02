@@ -21,6 +21,11 @@ export function PostCard({ post, onClick }: { post: Post; onClick: () => void })
       <Text span fz={13} lh="18px" c="dimmed" lineClamp={2}>
         {post.content}
       </Text>
+      {post.time_ago && (
+        <Text span fz={12} c="dimmed" mt={6}>
+          Created {post.time_ago}
+        </Text>
+      )}
     </Card>
   );
 }

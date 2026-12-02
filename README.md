@@ -17,7 +17,7 @@ This app does not publish posts. It's a planning and tracking tool only.
 
 ```bash
 # terminal 1
-cd backend && uv sync && uv run fastapi dev      # http://localhost:8000
+cd backend && uv sync && uv run fastapi dev --port 8001   # http://localhost:8001
 
 # terminal 2
 cd frontend && pnpm install && pnpm dev          # http://localhost:5173

@@ -12,6 +12,8 @@ export default mergeConfig(
       maxWorkers: '50%',
       // Keep above asyncUtilTimeout (setup.ts).
       testTimeout: 15000,
+      // The project has no frontend tests; keep `pnpm test:run` green.
+      passWithNoTests: true,
     },
   }),
 );
